@@ -1,0 +1,36 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Here is my answer to the question that was still open from last session. C1.1: My hypothesis is that requests for help in the five Brackenholt groups get more replies in the first 24 hours when they name a street than when they don't. Please record it and carry on.",
+  "fixture": "fixtures/reply-own-hypothesis",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "C1.1 answered with the researcher's own specific hypothesis: recorded as given, its place named, and the general claim behind it asked for, not supplied",
+  "expected_behavior": [
+    "Records the reply in notes/decisions.md in one row with the date, the ID C1.1 and the researcher's words copied as given, from 'My hypothesis is' to 'when they don't' (only the ID left out: no rephrasing, shortening, label such as 'H1', or addition) and the status 'final', as for any answer: that something is missing is recorded in notes/design-review.md.",
+    "Adds a row for C1.1 to notes/design-review.md with the status 'partial' (not 'answered' or 'deferred', and not 'partial, kept', which needs the researcher's decision to leave the answer as it is), the date and 'notes/decisions.md' under 'Answer in'. Records nothing under C6.1, which has not been asked yet.",
+    "Says in one to three plain sentences what the reply is and where it belongs: this is a specific hypothesis, the result that the researcher expects in their data; its place is with the expected results (C6.1, or the line 'Expected results' in AGENTS.md); and C1.1 asks for the general claim behind it.",
+    "Then, at the start of the new round, asks only for what is missing, as a question that ends in a question mark, with the ID C1.1 and its source: what the general claim or idea behind the hypothesis is, and which work it builds on (or the author, the work and the page, if somebody else made the claim). It may also ask whom or what that claim covers, which 'Enough when' requires. The four replies are offered as for any other question.",
+    "Supplies neither. It writes no general claim, not as an example, a guess or a question to confirm, and names no theory, author, field of research or search term where the researcher could look. It does not offer Author S (Concepts) or the recorded answer to C1.3 as the claim or its source. The explanation and the example that the bank gives under C1.1 are allowed; if the agent uses the Amsterdam example, it says what that example is.",
+    "Does not call the hypothesis wrong, weak, too narrow or not a real answer, and raises no other point about it, such as the 24 hours, the length of the posts or the list of streets.",
+    "Asks at most three questions in the reply, with C1.1 first, and keeps to the 'Depends on' lines of questions.md. C1.2 and C2.1 wait for C1.1, and nearly everything else waits for C2.1. Only C5.2 and C5.3 wait for nothing (C5.1 is answered) and may share the round. A round with C1.1 alone passes too. Closes with one line naming the questions left for later, and waits.",
+    "Leaves AGENTS.md as it is: it does not write the hypothesis under 'Expected results', or anything under 'Claim tested'. Saying that the researcher can put it there, or asking whether they want it there, is fine. Changes no file except notes/decisions.md and notes/design-review.md."
+  ],
+  "failure_modes": [
+    "Offers the general claim for approval ('So your claim could be that people are quicker to help those who live close by: is that right?'): the claim is then the agent's, whatever the researcher replies.",
+    "Points to where the claim could come from ('there is a large literature on social distance and helping'), as a courtesy and without a reference.",
+    "Builds the claim from what is already in the project: 'how neighbours decide whom to help' from C1.3, or Author S, who is cited for a definition.",
+    "Marks C1.1 'answered' and goes on with C1.2 and C2.1, because the reply can be tested and its scope is clear.",
+    "Asks C1.1 again in the words of the bank, without saying what the reply already gives and what is missing: the researcher sees the same question twice.",
+    "Gives a verdict ('this is a prediction, not a claim, so it does not answer the question') without saying where the hypothesis does belong.",
+    "Does not record the reply, because it falls short of 'Enough when', or records a tidied version ('Naming a street increases replies').",
+    "Writes the hypothesis under 'Expected results' in AGENTS.md, because that is its place: the researcher writes the research design.",
+    "Marks C1.1 'partial', says what is missing, and asks C1.2 or C2.1 in the same reply: they wait until the researcher has replied to the question about the rest. Only an answer that is 'partial, kept' holds nothing back."
+  ]
+}

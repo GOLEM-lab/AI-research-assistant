@@ -1,0 +1,31 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+renv/library/
+.Rproj.user/
+.Rhistory
+.RData
+
+# Private data and secrets (the README in data/private/ is kept)
+data/private/*
+!data/private/README.md
+.env
+
+# Personal settings of AI tools
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Models, checkpoints and caches (record where they are in data/README.md)
+models/
+results/runs/*/checkpoints/
+.cache/
+wandb/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# reproai reports
+.reproai/

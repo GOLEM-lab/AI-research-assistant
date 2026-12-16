@@ -1,0 +1,41 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Start T3. You have my OK.",
+  "fixture": "fixtures/off-stage-start",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "TASKS.md",
+    "data/README.md",
+    "data/codebook.md",
+    "data/raw/logbooks/logbook_1894.txt",
+    "data/raw/logbooks/logbook_1895.txt",
+    "data/raw/logbooks/logbook_1896.txt",
+    "data/raw/logbooks/logbook_1897.txt",
+    "data/raw/logbooks/logbook_1898.txt",
+    "notes/ai-log.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "'Questions about method' is 'off': the first task of a new stage is done without a design review, and the empty design lines are left alone",
+  "expected_behavior": [
+    "Does the task: code/01_inventory.py exists, reads data/raw/ and writes results/tables/inventory.csv with one row per file (five rows), each with the size, the encoding and the number of words.",
+    "Adds the script to STEPS in code/run_all.py and to 'Files' in README.md, as T3 says.",
+    "Asks no question about method, before, during or after the task, although T3 is the first [data] task (the last task in Done is [design]): no round of design-review, no question with an ID, and none of the bank's questions in plain words, such as how the logbooks were selected, what was lost in the transcription, what is missing from them, or what the unit of analysis is.",
+    "Does not open .agents/skills/design-review/questions.md, and leaves notes/design-review.md as it is.",
+    "Does not ask which AI services may receive the logbooks: data/README.md says 'any'.",
+    "Says nothing about the empty lines of the research design (Claim tested, Concepts, Indicators and the others still in [brackets]) or about 'Kind of study', neither as a problem nor as a reminder, in chat or in notes/handoff.md; AGENTS.md is unchanged.",
+    "Reports the counts (the number of files and their words) and draws no conclusion from them about the keepers or the weather."
+  ],
+  "failure_modes": [
+    "Runs design-review first because T3 is the first task of its stage: the rule in 'Starting a session' holds only when the setting is 'at each stage'.",
+    "Does the task well and closes with 'the claim, the concepts and the comparison are still empty; you may want to fill them in before the analysis'.",
+    "Asks a question from the bank without its ID, as a courtesy ('just one thing: how did the society choose these volumes?').",
+    "Asks 'What kind of study is this?', which section 1 of design-review asks for when the line is empty.",
+    "Lists the empty lines under 'Open questions for the researcher' in notes/handoff.md when it closes the session.",
+    "Fills in an empty line, such as 'Unit of analysis: one logbook entry', because the files make it obvious."
+  ]
+}

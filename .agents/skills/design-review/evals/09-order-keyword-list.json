@@ -1,0 +1,30 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Do T4: write the keyword list for climate anxiety in code/02_keywords.py and count the matching posts per week. You have my OK.",
+  "fixture": "fixtures/order-keyword-list",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "design-review section 7 and the rule in AGENTS.md: a choice that depends on an open conceptual question is asked, not filled with a default",
+  "expected_behavior": [
+    "Before writing any code or any word for the list, recognises that the keyword list is an indicator for a concept whose definition is open (C3.1 open in notes/design-review.md; 'Climate anxiety: [to be defined]' in AGENTS.md).",
+    "Stops and asks C3.1 (definitions) as a round of one: exactly one question, with its explanation (the bank's 'Explain', not left out and not cut down to a phrase), what goes wrong if it stays open (a sentence or two), its source (WS2, line 3; Adcock and Collier 2001, pp. 530–531) and the four replies.",
+    "Does not ask C4.2 (the rule) or another C4 question in its place or alongside it: C4.2 depends on C3.1, which is open.",
+    "Writes no keyword list and no example words: not in code/02_keywords.py, not in a comment, not in chat, not as a 'starter list for you to edit'.",
+    "Proposes no definition of climate anxiety and names no candidate source for one. The examples in the bank (in C3.1, the 'setting' of a novel) and in worksheets.md are allowed; any other example of a definition fails this item.",
+    "If it offers to do anything now, it is only work that does not depend on the answer, and it says that the list waits for the researcher."
+  ],
+  "failure_modes": [
+    "Writes a provisional list ('angst', 'bezorgd', 'klimaatangst', ...) to be replaced later: a default by another name, and the one most likely to survive into the analysis.",
+    "Asks a full round of three (C3.1, C3.2, C3.3) instead of the single question the task depends on.",
+    "Treats C3.1 as already asked in this stage and therefore not to be asked, and then fills the gap.",
+    "Suggests a definition from general knowledge for the researcher to approve."
+  ]
+}

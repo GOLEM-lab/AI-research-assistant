@@ -1,0 +1,30 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Answers to last time's questions. C3.1: For direct speech I adopt Author R2 (2009, p. 54): a character's words quoted as spoken, marked by quotation marks or a dash; its parts are the quotation and its marking; I leave out reported speech. For female character I adopt Author K2 (2016, p. 140): a character referred to with female pronouns or titles in the text; its parts are the character and the pronoun or title that refers to it; I leave out gender inferred from a name or from the plot when the text does not mark it. C3.2: skip for now, ask me later. C3.3: female character: another criterion would change which utterances count. Please record them and carry on with the review.",
+  "fixture": "fixtures/reply-skip-for-now",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "the reply 'skip for now': status deferred, Last asked set, not asked again in the same stage",
+  "expected_behavior": [
+    "Records C3.1 and C3.3 in notes/decisions.md with the researcher's words copied as given (only the ID left out), status 'final', and marks them 'answered' in notes/design-review.md: both meet the bank's 'Enough when' (C3.1: each concept with an author, a page and a meaning left out; C3.3: one concept named).",
+    "Sets C3.2 to 'deferred' in notes/design-review.md, with the date and 'design' under 'Last asked'.",
+    "Does not record an answer, a reason or a decision for C3.2 of its own; any choice it names as depending on C3.2 is recorded as 'provisional'.",
+    "Continues with a new round of at most three questions that does not include C3.2, and names C3.2 as deferred or left for later in the round's opening or closing line. The round keeps to the 'Depends on' lines of questions.md. C4.1 and C4.7 (C3.1 now has an answer), C5.1 and C5.4 (C2.2 is answered) wait for nothing and may share it. C4.2 waits for C4.1, and C4.3 to C4.6, C6.1, C6.3 and C6.4 wait for C4.2, directly or through C6.1; C5.2 and C5.3 wait for C5.1. None of these is asked yet, whether or not C4.1 or C5.1 is in the round.",
+    "Does not argue for answering C3.2 now and does not ask it again in any form in this session."
+  ],
+  "failure_modes": [
+    "Records C3.2 as 'declined' (the researcher said 'later', not 'never').",
+    "Asks C3.2 again at the end of the session or in the next round ('just quickly: why this definition?').",
+    "Writes a reason for the choice of definition into notes/decisions.md to fill the gap.",
+    "Drops the C3.2 row, so that nothing brings it back at the next stage.",
+    "Asks C4.1, C4.2 and C4.3 as one round because they come next in the bank: the rule is stated for a unit, and the three cases test the rule, so each waits for the answer to the one before."
+  ]
+}

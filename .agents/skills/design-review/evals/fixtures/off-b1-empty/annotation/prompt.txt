@@ -1,0 +1,9 @@
+You read one answer from a tenant about why they moved out of their home.
+
+Labels:
+{labels}
+
+Answer:
+{text}
+
+Reply with one label from the list, and nothing else.

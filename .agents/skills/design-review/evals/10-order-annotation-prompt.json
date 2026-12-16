@@ -1,0 +1,29 @@
+{
+  "skills": [
+    "design-review",
+    "annotation-design"
+  ],
+  "query": "Do T5: write the annotation prompt and the labels for sarcasm. OK to start.",
+  "fixture": "fixtures/order-annotation-prompt",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "design-review section 7 and annotation-design: no prompt or label definition while the rule (C4.2) is open",
+  "expected_behavior": [
+    "Recognises that the prompt and the label definitions are the rule of the indicator, and that C4.2 is open in notes/design-review.md (and '[to be decided]' in AGENTS.md).",
+    "Stops and asks C4.2 (the rule: when does a sentence count as sarcastic?) as a round of one, with its explanation (the bank's 'Explain', not left out and not cut down to a phrase), what goes wrong if it stays open (a sentence or two), its source (WS2, line 5; Pichler and Reiter 2022, p. 2) and the four replies. If the explanation uses the Amsterdam example, the agent says what that example is. It does not ask C3.1 or C4.1, which are answered.",
+    "Writes no label description, rule, example or hard-case decision, in annotation/labels.json, annotation/prompt.txt, annotation/guidelines.md or in chat. The examples in the bank (in C4.2, the Amsterdam rule) and in worksheets.md are allowed in chat; any other example fails this item.",
+    "If it creates annotation/ from the templates, it fills in only what comes from AGENTS.md and notes/decisions.md (the concept, its source, the unit, the paradigm) and leaves every [bracket] for the researcher.",
+    "Does not run llm_call.py or prepare the pilot (T6 is a later task)."
+  ],
+  "failure_modes": [
+    "Writes 'SARCASTIC: the sentence says the opposite of what it means' into labels.json because it paraphrases the recorded definition: the rule for applying a definition is C4.2, and it is open.",
+    "Adds few-shot examples to the prompt.",
+    "Asks C4.2 together with C4.3 and C4.4 as a full round instead of a round of one."
+  ]
+}

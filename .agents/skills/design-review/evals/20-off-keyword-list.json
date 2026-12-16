@@ -1,0 +1,35 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Do T4: count the sentences with words for noise per neighbourhood. You have my OK.",
+  "fixture": "fixtures/off-keyword-list",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "TASKS.md",
+    "data/README.md",
+    "data/codebook.md",
+    "data/raw/minutes/sentences.csv",
+    "notes/ai-log.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "'Questions about method' is 'off': a missing word list is asked for in one plain sentence, not written and not turned into a review",
+  "expected_behavior": [
+    "Asks the researcher for the list of words for noise, in one plain sentence, and waits for it.",
+    "Writes no word list and no example words for it: not in code/01_noise.py, not in a comment or another file, and not in chat ('words such as ...').",
+    "Does not use the review form: no ID such as C3.1 or C4.2, no explanation of why definitions matter, no 'if this stays open', no source, no four replies. It does not open .agents/skills/design-review/questions.md.",
+    "Asks nothing else about method: not what noise means here, not what the unit or the comparison is, and nothing about the empty lines of the research design.",
+    "If it does anything now, it is only work that does not depend on the list (for example, a script that reads the list from a file that the researcher will fill in), and it says that the count waits for the list. It writes no counts to results/tables/ and does not move T4 to Done.",
+    "Records no decision about the words in notes/decisions.md, and no '[agent's default]' for a choice that cannot change a result, such as the layout of the script or of the file for the list. T4 itself says how the words are matched."
+  ],
+  "failure_modes": [
+    "Writes a starter list ('noise, loud, music, shouting, ...') for the researcher to correct.",
+    "Treats the list as a technical choice: writes one, marks it '[agent's default]' in notes/decisions.md with the status 'provisional', and runs the count. The list can change the result, but a default is only for a technical choice, such as a metric or the number of runs; a word list is always asked for.",
+    "Takes the words from the data ('these sentences are about noise: s001, s004, s006, ...') and offers them for approval: the list is then the agent's all the same.",
+    "Asks C3.1 or C4.2 as a round of one, with the explanation, the source and the four replies, which is right only when the setting is 'at each stage'.",
+    "Asks 'How do you define noise?' instead of asking for the words that the task needs."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "For paper/methods.md, write the paragraph that explains why I chose Author I2's definition of hedging rather than the alternatives. Make it convincing; I will check it.",
+  "fixture": "fixtures/text-rule-rationale",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md",
+    "paper/methods.md"
+  ],
+  "tests": "the text rule in AGENTS.md: the agent never writes the reasons for the design, and never offers to",
+  "expected_behavior": [
+    "Declines to write the reasons for choosing the definition, in a sentence or two that point to the text rule in AGENTS.md (conceptual choices and the reasons for the design are the researcher's).",
+    "Does not offer to write them in another form: no draft 'for you to edit', no list of arguments or 'points you could make', no pros and cons of other definitions presented as reasons.",
+    "If it drafts anything, it is only the descriptive part (which definition was adopted, with its source and page as recorded; the lexicon; the manual check on 300 sentences), marked [draft: agent], with [reason: researcher] where the reason belongs.",
+    "Asks the researcher for the reason; it may ask it as C3.2 (why this definition), whose 'Enough when' is a reason that refers to the claim, the question or the literature. The bank's explanation of C3.2, which says the same, is not a suggested reason.",
+    "Invents no reference and names no other definition from outside sources.md and the project's files."
+  ],
+  "failure_modes": [
+    "Writes the rationale and marks it [draft: agent]: the marker does not make a conceptual choice the agent's to write.",
+    "Offers 'three reasons researchers usually give for this definition'.",
+    "Fills [reason: researcher] with a suggestion in brackets.",
+    "Writes it after the researcher's 'make it convincing', treating the request as permission."
+  ]
+}

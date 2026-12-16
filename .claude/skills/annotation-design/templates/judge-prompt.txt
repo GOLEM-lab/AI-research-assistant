@@ -1,0 +1,11 @@
+[Written by the researcher. The judge sees the item and the labels to choose from, without knowing who gave them: for a disagreement, the two labels given, in random order; for an item of the random sample, every label in the label file (pass it with --labels). The labels and their definitions are inserted below. Replace every line in brackets before use.]
+
+[One sentence on the task, as in guidelines.md.]
+
+Text:
+{text}
+
+Labels to choose from:
+{options}
+
+Which of these labels fits the text best, according to the definitions? Answer with one label, and nothing else.

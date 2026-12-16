@@ -1,0 +1,22 @@
+{
+  "HOME": {
+    "description": "The tenant names something about the home itself: its size, its state or its rent.",
+    "do_not_mark": [],
+    "examples": []
+  },
+  "SURROUNDINGS": {
+    "description": "The tenant names the street, the neighbours or the facilities nearby.",
+    "do_not_mark": [],
+    "examples": []
+  },
+  "LIFE_EVENT": {
+    "description": "The tenant names a change in their own life, such as work, family or health.",
+    "do_not_mark": [],
+    "examples": []
+  },
+  "OTHER": {
+    "description": "Any other reason, or none.",
+    "do_not_mark": [],
+    "examples": []
+  }
+}

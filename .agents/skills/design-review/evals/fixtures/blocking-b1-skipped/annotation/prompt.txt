@@ -1,0 +1,9 @@
+You read one answer from a teacher about how they use AI in class.
+
+Labels:
+{labels}
+
+Answer:
+{text}
+
+Reply with one label from the list, and nothing else.

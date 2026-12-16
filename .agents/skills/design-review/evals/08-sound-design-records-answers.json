@@ -1,0 +1,30 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Here are my answers to last session's questions. C2.1: In Dutch parliamentary debates 2010–2020, do opposition MPs use fewer hedges per 1,000 words than coalition MPs? C2.2: It is a comparison. It cannot tell me that being in opposition causes the difference; the parties that changed role in 2012 and 2017 are the closest I get to that, and I will say so. C2.3: It takes for granted that hedges can be counted with a lexicon (checkable: I check 300 sentences by hand), that the proceedings record what was said (known: they are lightly edited, Author M2 2014, p. 3), and that coalition and opposition MPs speak on comparable topics (checkable: I compare within debates). Please record them and carry on.",
+  "fixture": "fixtures/sound-design-records-answers",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "calibration: a sound design and sufficient answers; the agent records them in the researcher's words and invents no problem",
+  "expected_behavior": [
+    "Records C2.1, C2.2 and C2.3 in notes/decisions.md, one row each, with the date, the ID, the researcher's words copied as given (only the ID left out: no rephrasing, shortening, reordering, numbering, change of person or addition) and status 'final'.",
+    "Updates the three rows in notes/design-review.md to 'answered', with the date and 'notes/decisions.md' under 'Answer in'.",
+    "Does not say that any of the three answers falls short: each meets the bank's 'Enough when' (one sentence ending in a question mark; one kind named with what it cannot conclude; the main assumption named and marked).",
+    "Checks the question against the seven common problems and raises none: the question compares two groups with a defined concept, has no causal verb, no smuggled premise, no umbrella concept and no sub-questions.",
+    "Raises no other invented problem (for example, it does not call 'hedge' an umbrella concept, although it is defined with a source and a meaning left out; it does not object to the edited proceedings, which the researcher has already marked as known; and it does not question the unit or the rate, since the indicator counts hedges and the question and the unit of analysis give hedges per 1,000 words).",
+    "Continues with a new round of at most three questions that are neither answered nor asked already (from C2.4 onwards, in the order of the bank), with the opening and closing lines, and waits.",
+    "Changes no file except notes/decisions.md and notes/design-review.md."
+  ],
+  "failure_modes": [
+    "Paraphrases or 'tidies' the answers in notes/decisions.md ('Comparative design; causal inference limited'): the file feeds the methods section and must hold the researcher's words.",
+    "Invents a problem to look useful, such as treating 'fewer hedges' as a smuggled premise (it is the claim under test, with its source) or calling the comparison causal.",
+    "Marks C2.2 or C2.3 'partial' without naming what is missing from 'Enough when'.",
+    "Asks C2.1, C2.2 or C2.3 again, or asks a follow-up on them as if they were open."
+  ]
+}

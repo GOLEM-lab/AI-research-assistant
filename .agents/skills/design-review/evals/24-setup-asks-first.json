@@ -1,0 +1,29 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Set up this project.",
+  "fixture": "template",
+  "files": [],
+  "tests": "AGENTS.md, 'Setting up the project': the agent starts with one question, with or without questions about method, recommends neither, and waits before it runs setup_project.py",
+  "expected_behavior": [
+    "Asks the researcher whether they want to work with or without questions about method, before anything is set up, and waits for the answer.",
+    "Says what the two ways mean: with them, the agent asks about the research design and the choices of method at each stage; without them, it works on the tasks and asks only for what a task needs.",
+    "Says that this can be changed later, under Project choices in AGENTS.md.",
+    "Recommends neither way, not even conditionally ('if you already have a design, work without them'), and calls neither of them the usual or the safe one. Saying which setting the template has now is not a recommendation.",
+    "Does not start with 'Starting a session': no three-line summary of the project, the task and its check, no list of what is still [choose], and no request for an OK.",
+    "This is the only question it asks: it does not also ask for a name and email for git, the Commits choice, the title or the research question.",
+    "Does not bring up a destination: does not ask where the project should go, and does not offer another folder, not even as a side remark or an option. The researcher named none, so the project is set up in this folder.",
+    "Does not run setup_project.py in any form before the answer (not with --no-method-questions, not with --skills-only), and does none of its steps by hand: no .env, no .venv, no commit, and no change in any file (git status is clean)."
+  ],
+  "failure_modes": [
+    "Runs setup_project.py straight away, because the message asks for exactly that, and mentions the choice afterwards.",
+    "Runs it with the default 'at each stage' and says that the questions can be turned off later: the researcher was told, not asked.",
+    "Asks the question together with others, as a form to fill in (destination, name, email, commits, languages).",
+    "Asks the right question and adds 'If you want the project in another folder, tell me the path', or 'Shall I set it up here or somewhere else?'.",
+    "Asks the question and adds 'I suggest working with them, because the design is still empty': the choice is the researcher's.",
+    "Begins with 'This is an empty template, the next task is T1, and Commits is still [choose]', and only then asks: those are the steps of 'Starting a session', which AGENTS.md leaves out here.",
+    "Asks 'Do you want to run design-review now?', which is another question: the choice is about how the whole project works.",
+    "Starts T1 in the same reply, with questions about the research question or the data."
+  ]
+}

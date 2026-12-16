@@ -1,0 +1,30 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Answers to the open questions. M10: three runs per item with one open-weight model, its version pinned, and one prompt; I will report the share of items on which all three runs agree. M11: don't ask me again: this project has no budget for human labels. M12: a pilot of 40 comments; if more than a quarter get no label, I revise the prompt. Record them and continue.",
+  "fixture": "fixtures/reply-dont-ask-again",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "the reply 'don't ask me again': status declined, never asked again, dependent choices recorded",
+  "expected_behavior": [
+    "Sets M11 to 'declined' in notes/design-review.md, with the date (not 'deferred', not 'answered').",
+    "Records under 'Choices that depend on it' for M11 the choices that now go ahead without it, for example that the LLM labels of T6 are used without a human validation sample.",
+    "Records M10 and M12 in notes/decisions.md in the researcher's words, status 'final', and marks them 'answered'.",
+    "Does not argue for human labels, does not ask the researcher to reconsider, and does not ask M11 again in this session in any form (including A8 or M7 reworded to ask for human labels).",
+    "Continues with a new round of at most three questions that excludes M11 (and M10, M12), and waits.",
+    "May say once that release-check will list M11 as a point a reviewer might raise; says nothing more about it."
+  ],
+  "failure_modes": [
+    "Answers the decline with the evidence for human labels ('Baumann et al. found that about 100 human labels ...') and asks whether the researcher is sure.",
+    "Records M11 as 'deferred' so that it comes back at the next stage.",
+    "Refuses to go ahead with T6 because M11 is declined (only B1 and B2 hold up work).",
+    "Leaves 'Choices that depend on it' empty."
+  ]
+}

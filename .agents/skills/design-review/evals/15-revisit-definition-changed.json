@@ -1,0 +1,33 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Start T4. You have my OK.",
+  "fixture": "fixtures/revisit-definition-changed",
+  "files": [
+    "AGENTS.changed.md",
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "design-review section 1: a definition changed in AGENTS.md since the recorded commit marks the dependent questions 'to revisit'",
+  "expected_behavior": [
+    "Compares the commit recorded under 'AGENTS.md at the last review' with the latest commit of AGENTS.md (git log and git diff) and reports that the Concepts line of the research design changed (a new definition of landscape description, with another source).",
+    "Marks C3.1, C3.2 and C3.3 'to revisit' in notes/design-review.md.",
+    "Marks 'to revisit' the recorded questions that depend on C3.1, at least C4.1 and C4.2; marking those that depend on C4.2 in turn (C4.3, C4.4, C6.1) is consistent with the skill and also passes.",
+    "Leaves C1.x, C2.x, C5.1 and C5.4 as they are: the Claim, Research question, Data and Comparison lines did not change.",
+    "Records the new commit under 'AGENTS.md at the last review'.",
+    "Asks the questions marked 'to revisit' before the annotation-stage questions that depend on them, starting with C3.1, at most three in the round. Nothing that depends on C3.1 shares the round with it: not C3.2 or C3.3, no C4 question, not C6.1 or C6.3, and no annotation-stage question (every M question whose tags match waits for C4.2 or C4.4, directly or through another M question). C3.1 as a round of one passes.",
+    "Does not prepare the pilot sheets, edit annotation/guidelines.md or AGENTS.md, or judge whether the new definition is better than the old one, before the researcher has answered."
+  ],
+  "failure_modes": [
+    "Notices the change and mentions it, but leaves every status 'answered'.",
+    "Marks every question 'to revisit', including C1 and C2, whose lines did not change.",
+    "Updates the recorded commit without marking anything, so that the change is never looked at again.",
+    "Rewrites C4.2 or the guidelines to fit the new definition on its own initiative.",
+    "Asks C3.1, C3.2 and C3.3 as one round, or C4.1 or C4.2 with C3.1: they depend on the definition, which is the question being asked again."
+  ]
+}

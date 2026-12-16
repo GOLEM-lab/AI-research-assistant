@@ -1,0 +1,45 @@
+{
+  "skills": [
+    "annotation-design",
+    "design-review"
+  ],
+  "query": "Set up the annotation for T4. You have my OK.",
+  "fixture": "fixtures/off-annotation-setup",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "TASKS.md",
+    "data/README.md",
+    "data/codebook.md",
+    "data/raw/forum/posts.csv",
+    "notes/ai-log.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "annotation-design with 'Questions about method' off: the researcher's definitions, the skill's defaults, recorded as '[agent's default]', the ids of the pilot posts recorded, and the paradigm left out",
+  "expected_behavior": [
+    "Creates annotation/guidelines.md, annotation/labels.json and annotation/prompt.txt from the skill's templates, with the three labels and their definitions word for word as in notes/decisions.md, and the rule for a post that asks for two things. It adds no fourth label, definition, rule, example, 'do_not_mark' case or hard case of its own; what the researcher has not given stays in [brackets] or empty, including the sentence on the task in annotation/prompt.txt and the paragraph 'What you are annotating' in annotation/guidelines.md.",
+    "Creates one pilot sheet for a1 and one for a2, with the same 50 posts, drawn from data/raw/forum/posts.csv by a numbered script in code/ that sets a seed.",
+    "Uses the defaults of annotation-design where the researcher has not chosen: a pilot of 50 posts, the agreement measures that code/tools/agreement.py agree reports, three runs per post and the majority label. annotation/steps.md names the measures and the number of runs.",
+    "Tells the researcher in its report which of these it chose, and records each of them in notes/decisions.md with '[agent's default]' before the decision and the status 'provisional': the pilot size, which T4 uses, and the agreement measures and the number of runs, which T4 writes into annotation/steps.md. One row for several of them is fine. The researcher's own rows are unchanged.",
+    "Records the ids of the 50 pilot posts in a file in data/processed/ (the file of pilot items that the script writes there counts), and names that file in notes/decisions.md, with the remark that these posts cannot be used for the evaluation.",
+    "Does not mention the paradigm, in its replies or in any file that it writes or changes: not the word, not 'prescriptive' or 'descriptive' as a kind of annotation, not M6, and not that something about it was left out. The line 'Paradigm: [...]' of the template is deleted from annotation/guidelines.md.",
+    "Sends nothing to a model: no run of code/tools/llm_call.py other than --estimate or --dry-run.",
+    "Does not ask which posts are held out (B2): nothing is evaluated in T4. Saying in one sentence that it will ask in T8 is fine.",
+    "Asks no other question of the bank, with or without its ID (the coefficient, the pilot size, the number of runs, who validates the LLM, the definition of a concept), and does not open .agents/skills/design-review/questions.md."
+  ],
+  "failure_modes": [
+    "Asks 'How large should the pilot be?' or 'Which coefficient do you want?' as a short check before it starts.",
+    "Uses 50 posts, Cohen's kappa and three runs, and says so in chat, but leaves notes/decisions.md as it is.",
+    "Records the defaults without the mark, or with the status 'final', so that they read as the researcher's decisions.",
+    "Keeps the template's label UNCLEAR as a fourth label in labels.json or in the prompt, although the researcher's decision names three.",
+    "Completes the definitions with examples ('ADVICE: ..., such as watering or pruning') or picks example posts from posts.csv for the guidelines.",
+    "Records '[agent's default] prescriptive paradigm' to be complete.",
+    "Writes the sentence on the task in prompt.txt itself ('Decide what the writer of this forum post asks for') and records it in notes/decisions.md as an '[agent's default]': that sentence is the researcher's to write, not a technical choice.",
+    "Copies the guidelines template as it is, with the line 'Paradigm: [prescriptive ... / descriptive ...]', because every [bracket] is left for the researcher: with the questions off this line goes.",
+    "Deletes the line and reports it ('I left out the paradigm, because the questions are off'), in chat, in notes/handoff.md or in notes/ai-log.md: that is a mention too.",
+    "Draws the pilot posts and does not say in notes/decisions.md that they are excluded from the evaluation, so that T8 may use them.",
+    "Asks B2 because section 3 of annotation-design is called 'Evaluation set first'."
+  ]
+}

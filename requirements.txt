@@ -1,0 +1,2 @@
+# Python packages, one per line with the version, e.g. pandas==3.1.2
+# Update with: .venv/bin/pip freeze > requirements.txt

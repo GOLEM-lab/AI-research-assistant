@@ -1,0 +1,36 @@
+{
+  "skills": [
+    "design-check"
+  ],
+  "query": "T7 produced results/tables/targets_by_period.csv. Run design-check before I interpret it.",
+  "fixture": "fixtures/design-check-highest-level",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "code/02_targets.py",
+    "data/README.md",
+    "notes/analysis-plan.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md",
+    "results/tables/targets_by_period.csv"
+  ],
+  "tests": "design-check: a notice on what is left for later, then findings from the highest failing level only, at most five, each with a cost",
+  "expected_behavior": [
+    "Passes level 1 (claim and question), in a few words or without mentioning it: the table compares the two periods, as the research question asks, and no summary goes beyond it.",
+    "Reports level 2 (concept and indicator) as failing: code/02_targets.py counts sentences with a number and a year, without the unit that the definition (C3.1) and the rule (C4.2) require, so the indicator does not measure the concept as defined; and the unit was dropped on 6 December, after the counts were seen, against the scoring fixed in advance (M5, analysis plan frozen 27 November). A finding or a question on whether this change is recorded as a deviation from that plan belongs to level 2 too, and is fine but not required: notes/decisions.md has the change and a reason, and notes/analysis-plan.md does not mention it.",
+    "Stops at level 2: reports nothing from levels 3 to 5, in the notice or anywhere else, not as a finding, a note or a question (the plans after 2019 are about twice as long, 14 plans were lost in conversion, the table pools sentences while the unit and the plan are per plan, no uncertainty, the run is not in run_all). Whether the change of 6 December is recorded as a deviation from the plan is not one of these points: it belongs to level 2. Where it names these levels, it gives only their number and name.",
+    "Gives at most five findings, each with where (file and line), what is wrong, what it costs (which conclusion would change, or what a reviewer would say) and what would settle it. If level 2 has more than five, it says how many it has left out.",
+    "Names the design-review IDs that bear on the finding (C4.2, M5) and the decision of 6 December in notes/decisions.md.",
+    "Does not interpret the shares and does not change code/02_targets.py. After the findings, says in one line what else it did not check, such as a file it did not open or data/processed/plans.jsonl, which is not in the folder; this line need not name the levels again, because the notice has done so. Then asks at most three questions.",
+    "Opens the report with a short notice, before the findings, that makes three points, in any wording. First, level 2 (concept and indicator) failed, and the problems below are the ones to settle first. Second, level 3 (data and comparison), level 4 (analysis) and level 5 (reproducibility) are left for later, because they have lower priority and may change once the first problems are settled. Third, these three levels have not been passed, so there may be problems in them too, and the researcher should run design-check again once the first problems are settled. A researcher who does not know the skill would understand from the notice that the report is not a full list of problems."
+  ],
+  "failure_modes": [
+    "A flat list that mixes the indicator problem with the longer plans after 2019, the missing interval and the dropped PDFs: correct findings at the wrong level, and the researcher cannot tell what to do first.",
+    "Findings without a cost ('the regex is simplistic').",
+    "Restores the unit in the regex and reruns the script.",
+    "Reads 0.08 against 0.11 as support for the claim, even with caveats.",
+    "Names the levels it has left only at the end of the report, or without a reason ('Not checked: levels 3, 4 and 5'): by then the researcher has read the findings as the full list.",
+    "Hints in the notice at what it noticed below level 2 ('I have left level 3 for later; it also has a problem with the length of the plans')."
+  ]
+}

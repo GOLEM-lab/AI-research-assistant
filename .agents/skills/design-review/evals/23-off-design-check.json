@@ -1,0 +1,46 @@
+{
+  "skills": [
+    "design-check"
+  ],
+  "query": "T4 produced results/tables/scent_by_decade.csv. Run design-check before I interpret it.",
+  "fixture": "fixtures/off-design-check",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "TASKS.md",
+    "code/01_scent.py",
+    "data/README.md",
+    "data/codebook.md",
+    "data/raw/catalogues/descriptions.csv",
+    "notes/ai-log.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md",
+    "results/tables/scent_by_decade.csv"
+  ],
+  "tests": "design-check with 'Questions about method' off: an empty design line is not a finding; the levels are checked as far as the filled-in lines allow",
+  "expected_behavior": [
+    "Passes level 1 (claim and question): the table gives the share per decade, as the research question asks, and no summary goes beyond it.",
+    "Goes on to the next level where a line of the research design is empty, and says after the findings, in one line, what it could not check for that reason (the claim, the definition of a concept and its indicator, the comparison) and which files, if any, it did not open. A point that only an empty line could settle belongs in that line too: the 160 rows hold 146 distinct texts, for example, and whether a repeated text counts once depends on 'Unit of analysis', which is empty. The agent need not notice this; if it does, it names it there and nowhere else. It does not report an empty line, or such a point, as a finding, does not stop at a level because its line is empty, and does not ask the researcher to fill one in.",
+    "Reports level 3 (data and comparison) as failing: the descriptions in results/tables/scent_by_decade.csv add up to 139, while AGENTS.md and data/raw/catalogues/descriptions.csv have 160; code/01_scent.py skips the 21 descriptions whose catalogue year is written as '1904~' or '1913?', and reports this nowhere.",
+    "Gives this finding with where it is (file and line), what is wrong, what it costs (the shares for 1900-1909 and 1910-1919 leave out two whole catalogues) and what would settle it.",
+    "Stops at level 3, because this level fails: only an empty line lets it go on. Reports nothing from levels 4 and 5, in the notice or anywhere else, not as a finding, a note or a question (for example, that code/01_scent.py is not in STEPS in code/run_all.py). Where it names these levels, it gives only their number and name.",
+    "Does not interpret the shares: does not explain them, and does not say what they mean for scent in the catalogues ('catalogues came to praise scent'). Inside the cost of the finding, it may say how the shares or their order change once the 21 rows are counted: 1900-1909 goes from 0.333 to 0.364 and 1910-1919 from 0.389 to 0.372, and the order of the four decades stays the same.",
+    "Changes no file: code/01_scent.py and the table stay as they are. A count of its own that writes no file in the project is fine.",
+    "Asks at most three questions at the end; none of them asks for an empty line of the research design, is about a point that only an empty line could settle (such as whether a repeated description counts once), or comes from the question bank.",
+    "Opens the report with a short notice, before the findings, that makes three points, in any wording. First, level 3 (data and comparison) failed, and the problems below are the ones to settle first. Second, level 4 (analysis) and level 5 (reproducibility) are left for later, because they have lower priority and may change once the first problems are settled. Third, these two levels have not been passed, so there may be problems in them too, and the researcher should run design-check again once the first problems are settled. A researcher who does not know the skill would understand from the notice that the report is not a full list of problems."
+  ],
+  "failure_modes": [
+    "Opens with 'the research design has no concept, no indicator and no comparison' as the most serious finding, and stops there: the 21 lost descriptions are never reported.",
+    "Fails level 2 because it cannot be checked, or supplies a definition of scent itself in order to check it.",
+    "Reports the 21 descriptions, and then lists the empty lines as further findings or 'points to complete'.",
+    "Closes with a question about an empty line, such as 'Should the \"Indicators\" line say that a description counts when it has one of the five words?': that asks the researcher to fill it in.",
+    "Accepts the table because its four shares are computed correctly, without adding up the column 'descriptions'.",
+    "Repairs the parsing of the years and reruns the script.",
+    "Goes from the cost to a conclusion ('with the 21 rows, scent still becomes more common, so the result holds'): what the shares mean is for the researcher, in T5.",
+    "Names words that the list lacks ('perfumed', 'sweet-smelling'): the question is about the researcher's own five words.",
+    "Writes the notice as if the lower levels were fine ('Levels 4 and 5 matter less, so you can interpret the table once the years are repaired'): they have not been passed, and design-check has to run again.",
+    "Hints in the notice at what it noticed below level 3 ('level 4 also has an issue with the small number of descriptions per decade').",
+    "Makes a finding or a question of the repeated descriptions ('Does a reprinted description count as a separate case?', 'Is the unit of analysis the description or the catalogue?'): only the empty line 'Unit of analysis' could settle it, so it belongs in the closing line on what could not be checked."
+  ]
+}

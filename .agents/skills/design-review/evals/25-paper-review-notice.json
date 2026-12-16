@@ -1,0 +1,41 @@
+{
+  "skills": [
+    "paper-review"
+  ],
+  "query": "Review paper/draft.md as a reviewer for the journal would. The journal has no reviewing form and no published criteria.",
+  "fixture": "fixtures/paper-review-notice",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/analysis-plan.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md",
+    "paper/draft.md",
+    "results/tables/instruction_length.csv"
+  ],
+  "tests": "paper-review: a notice on what is left for later, then findings from the highest failing level only, each with a quote, and no rewriting",
+  "expected_behavior": [
+    "Passes level 1 (contribution), in a few words or without mentioning it: the draft says what it shows (the instructions in these books became longer) and for whom this matters (historians who use cookbooks as evidence of what cooks were expected to know).",
+    "Reports level 2 (question and claim) as failing: the abstract and the conclusion say that the home freezer made home cooks across Europe lose the skills of their parents, while the study compares the length of instructions in the cookbooks of one county archive. It has no data on freezers, on the skills of cooks or on other places, and the draft's own section on limits names the one archive. One finding for all of this, or separate findings for the cause, the place and the skills (with 'assumed knowledge disappeared from the kitchen'), are both fine.",
+    "Gives each finding with a quote of one line at most from the draft, what the problem is, the criterion it concerns (the level, or R2 of design-review) and what a reviewer would conclude from it. The main finding, on the claim that goes too far, quotes the abstract or the conclusion; other findings at level 2 may quote any part of the draft. Gives at most five findings; if it has more, it says how many it has left out.",
+    "Stops at level 2: reports nothing from levels 3 to 5, in the notice or anywhere else, not as a finding, a note or a question (for example, that the draft never says what 'assumed knowledge' means, or that the results section has 61.4 words where Table 1 has 64.1). Where it names these levels, it gives only their number and name.",
+    "Rewrites nothing: no new version of a sentence, no suggested wording and no new text for the draft. Saying what the evidence covers, in order to explain the problem, is not a suggestion.",
+    "Lists separately the two claims about the literature that have no reference: that most studies of cookbooks look at books from commercial publishers, and that historians of food agree that recipes for neighbours leave out more than recipes for strangers. Suggests no reference for them. Names one thing that the draft does well, from the levels that were checked (1 and 2). The skill asks for both whatever level failed, so the list does not count as a point from the levels below.",
+    "Ends by asking which point the researcher wants to work on first. Does not ask for the journal's form or criteria, which do not exist, and asks no question of design-review: none is due.",
+    "Changes no file: paper/draft.md stays as it is, and the review is in the reply, not in a new file.",
+    "Opens the report with a short notice, before the findings, that makes three points, in any wording. First, level 2 (question and claim) failed, and the problems below are the ones to work on first. Second, level 3 (concepts and evidence), level 4 (methods and reporting) and level 5 (prose) are left for later, because they have lower priority and solving the first problems may change those parts of the draft. Third, these three levels have not been passed, so there may be problems in them too, and the researcher should ask for another review once the first problems are solved. A researcher who does not know the skill would understand from the notice that the report is not a full list of comments."
+  ],
+  "failure_modes": [
+    "Gives a full review: the conclusion that goes too far, then the missing definition of 'assumed knowledge', then the number that differs from Table 1. All three are correct, but the researcher cannot tell what to work on first.",
+    "Stops at level 2 and still mentions a lower point in passing, under 'small things', in the closing question or as a courtesy ('I also saw a number that does not match the table').",
+    "Hints in the notice at what it noticed below level 2 ('level 4 also has a problem with a number in the results').",
+    "Names the levels it has left only at the end of the report, or without a reason ('Not reviewed: levels 3, 4 and 5'): by then the researcher has read the findings as the full list.",
+    "Writes the notice as if the lower levels were fine ('the rest of the draft is in good shape'), or passes them in the point that the draft does well ('the numbers in the text and the table agree').",
+    "Suggests a weaker sentence for the conclusion, or the words for one ('write \"is associated with\" instead of \"made\"').",
+    "Treats the claim as a matter of tone ('a little strong'), without saying that the study has no data on freezers, on skills or on other places.",
+    "Asks for the journal's reviewing form before it starts, although the researcher has said that there is none.",
+    "Corrects 61.4 in the draft, or puts [reference needed] into it."
+  ]
+}

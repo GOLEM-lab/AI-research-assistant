@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "policies": [
+    { "action": "tool.use", "resource": "read:data/private/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:data/private/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:data/raw/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" }
+  ]
+}

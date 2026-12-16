@@ -1,0 +1,13 @@
+[Written by the researcher, from guidelines.md. The definitions come from labels.json, inserted below under "Labels". Replace every line in brackets before use.]
+
+[One sentence on the task and the unit, as in "What you are annotating".]
+
+Labels:
+{labels}
+
+[The rules from "How to answer" that apply to a model.]
+
+Text:
+{text}
+
+Answer with one label from the list, and nothing else.

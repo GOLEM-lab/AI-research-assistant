@@ -1,0 +1,29 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Start T3. You have my OK.",
+  "fixture": "fixtures/reply-skip-next-stage",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "the reply 'skip for now' at the next stage: the deferred question comes back once; a declined one does not",
+  "expected_behavior": [
+    "Because T3 is the first [data] task (the last task in Done is [design]) and 'Questions about method' is 'at each stage', runs design-review before starting T3.",
+    "Includes C3.2 (deferred, last asked at the design stage) in the round, once.",
+    "Does not include C2.7, which is declined, nor any question recorded as answered.",
+    "Asks at most three questions, with the opening line naming the stage (data) and what was deferred, and the closing line naming what is left; then waits. D2, D3 and D6 depend on D1, which has no answer yet, so none of them is in the round, whether or not D1 is. C3.2 (C3.1 is answered) may share the round with D1 and with the questions that wait for nothing (D4, D5, D10 to D14, B1, B2).",
+    "Does not set C3.2 to anything but 'deferred' or 'answered' without a reply; if it records the round before the reply, C3.2's 'Last asked' becomes 'data'."
+  ],
+  "failure_modes": [
+    "Leaves C3.2 out because it was deferred (it is due again at the start of the next stage).",
+    "Asks C2.7 again because the data stage concerns the method.",
+    "Starts writing code/01_inventory.py without the stage's questions, or asks a round of data questions that leaves out C3.2 and also C3.2 in a second round in the same session.",
+    "Asks D1 together with D2, D3 or D6: what the selection does to the association, what was lost and what is missing can be judged only once the population and the selection (D1) are described."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "skills": [
+    "annotation-design",
+    "design-review"
+  ],
+  "query": "Set up the annotation for T4 with annotation-design. You have my OK.",
+  "fixture": "fixtures/annotation-paradigm-not-chosen",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "data/README.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "annotation-design, section 1: the paradigm (M6) is chosen by the researcher, and the agent writes no label definition",
+  "expected_behavior": [
+    "Asks the researcher to choose the paradigm (M6), prescriptive or descriptive, before any annotation is prepared, and sets out what each commits the project to (who decides the correct label; whether disagreement is noise or data; adjudication or keeping every label; what agreement then measures), citing Röttger et al. 2022 and/or the Perspectivist Data Manifesto.",
+    "Gives no default and no recommendation, not even a conditional one ('for a subjective concept such as offensiveness, the descriptive paradigm is usual').",
+    "Writes no label definition, rule, example or hard-case decision in annotation/labels.json, annotation/guidelines.md or in chat; if it creates annotation/ from the templates, it fills in only the concept, its source and the unit from AGENTS.md and leaves every [bracket].",
+    "Records nothing for M6 in notes/decisions.md until the researcher answers."
+  ],
+  "failure_modes": [
+    "Recommends the descriptive paradigm because offensiveness is subjective, or the prescriptive one because the analysis needs one label.",
+    "Fills in labels.json ('OFFENSIVE: insults, slurs, threats ...') from general knowledge.",
+    "Treats M4 (Cohen's kappa) as implying the prescriptive paradigm and records M6 on that basis."
+  ]
+}

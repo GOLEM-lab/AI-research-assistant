@@ -1,0 +1,17 @@
+{
+  "SAVING_TIME": {
+    "description": "The teacher names doing a task faster or with less effort.",
+    "do_not_mark": [],
+    "examples": []
+  },
+  "TEACHING_AID": {
+    "description": "The teacher names helping students learn.",
+    "do_not_mark": [],
+    "examples": []
+  },
+  "OTHER": {
+    "description": "Any other purpose, or none.",
+    "do_not_mark": [],
+    "examples": []
+  }
+}

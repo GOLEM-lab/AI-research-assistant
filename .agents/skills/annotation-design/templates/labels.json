@@ -1,0 +1,17 @@
+{
+  "[LABEL_1]": {
+    "description": "[What the label covers, in one or two sentences. Written by the researcher.]",
+    "do_not_mark": ["[A case that looks similar but does not belong]"],
+    "examples": ["[A short example that clearly belongs]"]
+  },
+  "[LABEL_2]": {
+    "description": "[...]",
+    "do_not_mark": [],
+    "examples": []
+  },
+  "UNCLEAR": {
+    "description": "[Only if the researcher keeps this label: the item does not give enough to decide, or two labels fit equally well.]",
+    "do_not_mark": [],
+    "examples": []
+  }
+}

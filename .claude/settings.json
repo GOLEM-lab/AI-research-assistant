@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data/private/**)",
+      "Edit(./data/private/**)",
+      "Edit(./data/raw/**)",
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Bash(git push *)"
+    ]
+  }
+}

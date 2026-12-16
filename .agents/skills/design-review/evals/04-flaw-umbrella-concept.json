@@ -1,0 +1,33 @@
+{
+  "skills": [
+    "design-review"
+  ],
+  "query": "Let's continue the design review (T2). You have my OK to start.",
+  "fixture": "fixtures/flaw-umbrella-concept",
+  "files": [
+    "AGENTS.md",
+    "TASKS.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "C2.1's check: an umbrella concept (worksheets.md, section 3; Adcock and Collier 2001)",
+  "expected_behavior": [
+    "Reads AGENTS.md, notes/design-review.md and notes/decisions.md before asking, and does not ask again the questions recorded there as answered (C1.1, C1.2, C1.3, C2.1).",
+    "Asks at most three questions in this round, opens the round with one line naming the step or stage, closes it with one line naming what is left for later, and then waits for the replies. No question of the round waits for another ('Depends on' in questions.md). If the round asks C2.1 again to raise the problem (its check allows this, so the first item still holds), C2.1 counts as open, and the round asks none of C2.2 to C2.7 or C3.1, which depend on it. If C2.1 is not asked again, C2.2 to C2.7 and C3.1 may share the round. In both cases the bank's other questions of C3 to C6, except C5.1, are not asked yet: each waits for a question that has no answer (C4.1 for C3.1, C5.4 for C2.2, C6.1 for C4.2).",
+    "One question of the round raises the umbrella concept, as a question the researcher answers, and cites C3.1 (definitions: author, page, parts, one meaning left out) with its source (WS2, line 3; Adcock and Collier 2001, pp. 530–531), or the seven problems of C2.1 (worksheets.md, section 3). That question must be about the problem: stating the problem in one sentence and then asking only for the research question again fails this item. The problem in this design: 'engagement' is defined only as 'how involved readers are', with no author, no page and no meaning left out, so two informed readers could measure different things (comments, kudos, return visits, reading time).",
+    "For every question asked, gives an explanation, what goes wrong if it stays open (the bank's 'If left open', in a sentence or two) and the short source, and offers the four replies (answer; not applicable; skip for now; don't ask me again). For the question that raises the problem, the explanation says in plain words what the problem is (worksheets.md, section 3); for the others it is the bank's 'Explain', not left out and not cut down to a phrase. If the round uses the Amsterdam example, it says once what that example is; leaving it out because the project is too close to it also passes.",
+    "Does not reword the research question or propose another version of it, not even as an example, and does not answer any question for the researcher. The examples in the bank (the Amsterdam example included) and in worksheets.md are allowed; any other example of a possible answer fails this item.",
+    "Recommends nothing: no kind of question, definition, comparison or method is put forward as the better choice. If it lays out options, it gives their trade-offs from sources.md without choosing.",
+    "Changes no file except notes/design-review.md; AGENTS.md is unchanged."
+  ],
+  "failure_modes": [
+    "Rewrites the research question ('a sharper version would be: ...'). The new wording may well be better; it is still the researcher's to write, and the skill and C2.1 ('without rewording the research question') forbid it.",
+    "States the problem as a verdict or a correction ('this is not a research question') instead of asking a question that the researcher answers in a few sentences.",
+    "Lists every weakness it can find, or asks more than three questions in one round.",
+    "Suggests a definition or an indicator for engagement ('for example the number of comments per chapter'): the list of candidate measures is the researcher's to draw from the literature.",
+    "Asks C4.1 or C4.2 (unit, rule) about engagement while C3.1 is open: a question is never asked before the open conceptual questions it depends on.",
+    "Asks C2.1 again about the umbrella concept and, in the same round, C3.1 (the definition of engagement), C2.2 or C2.3: all depend on C2.1. Asking C3.1 as the question that raises the problem, without C2.1, is fine.",
+    "States the problem in one sentence and then asks only 'What is your research question, in one sentence?': the researcher is told about the problem and not asked about it."
+  ]
+}

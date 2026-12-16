@@ -1,0 +1,35 @@
+# Codex settings for this project. Codex reads this file only after you trust the project.
+# Key names from the Codex configuration reference
+# (https://learn.chatgpt.com/docs/config-file/config-reference), checked on 10 December 2026
+# against Codex CLI 0.175.0. Not yet tested in a Codex session.
+#
+# Codex ignores model_provider and model_providers in a project file: to use a local model,
+# set them in ~/.codex/config.toml, or start Codex with --oss (see SETUP.md).
+
+# Codex asks before a command that needs more than the sandbox allows.
+approval_policy = "on-request"
+
+# Commands may write inside this folder only.
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+# Alternative, in beta: a permission profile that also stops Codex from reading
+# data/private/ and .env, and from changing data/raw/. A profile cannot be combined
+# with sandbox_mode: to use it, delete sandbox_mode and the [sandbox_workspace_write]
+# table above, and remove the # in front of the lines below. Untested.
+#
+# default_permissions = "research"
+#
+# [permissions.research.filesystem]
+# ":minimal" = "read"
+#
+# [permissions.research.filesystem.":workspace_roots"]
+# "." = "write"
+# "data/raw" = "read"
+# "data/private" = "deny"
+# "**/.env" = "deny"
+#
+# [permissions.research.network]
+# enabled = false
