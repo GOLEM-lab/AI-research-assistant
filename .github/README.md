@@ -67,4 +67,8 @@ Two worksheets on research questions come from the Thesis Lab of the Digital Hum
 
 ## Licence and citation
 
-The code is under the [MIT licence](../LICENSE) and the text under [CC BY 4.0](../LICENSE-text.md). Cite the template as: Federico Pianzola, *AI-research-assistant* (2026).
+The code is under the [MIT licence](../LICENSE) and the text under [CC BY 4.0](../LICENSE-text.md).
+
+Cite the template as:
+
+> Federico Pianzola. (2026). GOLEM-lab/AI-research-assistant: AI-research-assistant. Zenodo. https://doi.org/10.5281/zenodo.25296244
