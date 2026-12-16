@@ -7,7 +7,7 @@ The AI-research-assistant template has two licences.
 
 You may share and adapt the text for any purpose, including commercially, if you credit the source, link to the licence and say whether you made changes. Credit it as:
 
-> Federico Pianzola. (2026). GOLEM-lab/AI-research-assistant: AI-research-assistant. Zenodo. https://doi.org/10.5281/zenodo.25296244. Text licensed under CC BY 4.0.
+> Federico Pianzola. (2026). GOLEM-lab/AI-research-assistant: v.0.1. Zenodo. https://doi.org/10.5281/zenodo.25296244. Text licensed under CC BY 4.0.
 
 The works cited in `.agents/skills/design-review/sources.md` keep their own licences, which that file lists.
 

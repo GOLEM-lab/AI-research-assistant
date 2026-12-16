@@ -71,4 +71,4 @@ The code is under the [MIT licence](../LICENSE) and the text under [CC BY 4.0](.
 
 Cite the template as:
 
-> Federico Pianzola. (2026). GOLEM-lab/AI-research-assistant: AI-research-assistant. Zenodo. https://doi.org/10.5281/zenodo.25296244
+> Federico Pianzola. (2026). GOLEM-lab/AI-research-assistant: v.0.1. Zenodo. https://doi.org/10.5281/zenodo.25296244
