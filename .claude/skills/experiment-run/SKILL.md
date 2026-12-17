@@ -9,7 +9,7 @@ The folder of a run is a record of it. Write it once, and never overwrite or reg
 
 ## Before the run
 
-1. Say which part of the research design the run serves, and whether it is planned (in notes/analysis-plan.md) or exploratory.
+1. Say which part of the research design the run serves, and whether it is planned (in notes/analysis-plan.md) or exploratory. If a line that it needs is empty, do not run it: see "The design comes first" in AGENTS.md, also for what a technical trial may do.
 2. Check the blocking questions: B1 for every dataset the run sends anywhere; B2 if the run evaluates anything. Never evaluate on held-out data unless the task says so.
 3. Check the costs against Project choices: Compute (write a job script for the researcher, or submit within the limit), Paid services (estimate first, `llm_call.py --estimate`), Network (downloads of models or data).
 4. Write the configuration to a file and not into the code: model and version (a Hugging Face revision or a commit, not only a name), data files, prompt files, hyperparameters, seeds, number of runs. One configuration file per run.

@@ -1,0 +1,41 @@
+notice_id,date,kind,text
+n01,2015-01-13,cancellation,The 07:15 sailing from Ostrey is cancelled because of strong wind. The next sailing leaves at 09:45.
+n02,2015-02-24,delay,Sailings from Mell Point are running 40 minutes late after a late start this morning.
+n03,2015-04-08,delay,The 16:30 from Ostrey will leave at 17:10. Thank you for your patience.
+n04,2015-05-19,delay,We are sorry for the long wait at Mell Point today. The ramp has been repaired and boarding has started.
+n05,2015-07-02,delay,"Because of the number of cars, the 10:00 sailing left 25 minutes late. Later sailings may also be late."
+n06,2015-08-11,cancellation,The evening sailing at 21:30 will not run tonight. Tickets are valid tomorrow.
+n07,2015-09-27,delay,Fog on the crossing: expect delays of up to an hour until noon.
+n08,2015-10-15,cancellation,All sailings after 18:00 are cancelled because of the storm warning. Sailings start again at 06:30.
+n09,2015-11-20,delay,The 12:15 from Mell Point is waiting for the bus from the station and will leave at about 12:40.
+n10,2015-12-30,cancellation,No sailings today before 11:00 because of high waves at the harbour mouth.
+n11,2016-01-18,delay,We apologise for the delay to the 08:00 sailing. A pump had to be replaced before we could leave.
+n12,2016-02-09,cancellation,The 14:00 and 16:00 sailings are cancelled. Please travel on the 18:00 or tomorrow.
+n13,2016-03-23,delay,Boarding for the 09:45 starts 20 minutes later than planned.
+n14,2016-05-05,delay,The 17:15 from Ostrey is running 30 minutes late. Foot passengers can wait in the hall.
+n15,2016-06-14,cancellation,"Sorry, the 13:00 sailing is cancelled: one of the engines will not start. We will post news at 14:00."
+n16,2016-07-28,delay,Busy day at both harbours. Sailings leave when they are full and not by the timetable.
+n17,2016-09-01,delay,The 06:30 left 35 minutes late and the next two sailings will be late as well.
+n18,2016-10-12,cancellation,The ship is in the yard for its yearly inspection. There are no sailings on 12 and 13 October.
+n19,2016-11-25,delay,"Our apologies to passengers on last night's 19:30, which reached Mell Point an hour late."
+n20,2016-12-21,cancellation,We are sorry that we had to cancel the 07:15 this morning. Ice on the ramp made loading unsafe.
+n21,2017-01-17,cancellation,We apologise for cancelling the 09:45 sailing. Wind at the harbour was above the safe limit.
+n22,2017-02-03,delay,The 12:15 from Ostrey will leave 45 minutes late. We are sorry for the delay.
+n23,2017-03-14,cancellation,The 16:30 and 18:00 sailings are cancelled because of a fault in the steering. Our apologies to everyone who planned to travel.
+n24,2017-04-21,delay,Sailings are running up to 30 minutes late because of work on the ramp.
+n25,2017-06-06,cancellation,Sorry: the 10:00 sailing will not run. You can use your ticket on any sailing today or tomorrow.
+n26,2017-07-19,delay,We apologise to passengers who waited at Mell Point this afternoon. The 15:00 left at 16:20.
+n27,2017-08-25,cancellation,The late sailing at 22:15 is cancelled because a member of the crew is ill. We are sorry for the trouble this causes.
+n28,2017-09-30,cancellation,No sailings from 14:00 because of the storm. The next sailing is at 06:30 tomorrow.
+n29,2017-11-08,delay,Please accept our apologies: the 08:00 sailing is held at Ostrey until the fog lifts.
+n30,2017-12-12,cancellation,The 07:15 is cancelled. Passengers with a booking can travel at 09:45.
+n31,2018-01-09,cancellation,We are sorry to say that no ship will sail today. The wind is too strong to enter the harbour at Mell Point.
+n32,2018-02-16,delay,The 17:15 is running 25 minutes late. Thank you for waiting.
+n33,2018-03-02,cancellation,"Snow has closed the road to Ostrey harbour. All sailings before noon are cancelled, and we apologise for the short notice."
+n34,2018-04-27,delay,An apology to all who were on the 12:15: it took 50 minutes longer than it should have.
+n35,2018-06-18,cancellation,The 13:00 and 15:00 sailings are cancelled while we repair a car deck door.
+n36,2018-07-31,delay,Long queues at both harbours today. We are sorry if you have to wait for a later sailing.
+n37,2018-09-13,cancellation,"Because of a failed safety test, the morning sailings are cancelled. Sailings start again at 14:00."
+n38,2018-10-04,delay,The 18:00 will leave at 18:50 after a late arrival from Mell Point.
+n39,2018-11-22,cancellation,We apologise that the 19:30 sailing cannot run tonight. A bus will take passengers to the hotel by the harbour.
+n40,2018-12-19,cancellation,The 06:30 and 08:00 are cancelled because of high waves. Tickets stay valid for seven days.

@@ -94,7 +94,7 @@ While B1 is open, propose no way round it: not a local model, not a value for "A
 
 - Answer: a row in notes/decisions.md with the date, the ID, the researcher's words and status "final". Copy the reply as given: do not rephrase, shorten, reorder, number, change the person ("I will" stays "I will") or add to it, not even from AGENTS.md. Only the question's ID, if the researcher wrote it, is left out. Compare the answer with the bank's "Enough when". If it falls short, record it all the same, with "partial" in the Status column of notes/design-review.md, and ask once, at the start of the next round, for what is missing: say what the answer already gives, then ask only for the rest. The questions that depend on it wait for that reply. If the researcher keeps the answer as it is, or replies "don't ask me again", change the status to "partial, kept", go on, and do not ask for the rest again. If the reply is "skip for now", the status becomes "deferred" and the recorded answer stays.
 - Not applicable: a row in notes/decisions.md with the reason.
-- Skip for now: status "deferred", with the stage in "Last asked". Ask the question again at the next task that depends on it or at the start of the next stage, whichever comes first, and at most once per stage. Choices that depend on it are recorded in notes/decisions.md with status "provisional". end-session lists deferred questions in notes/handoff.md.
+- Skip for now: status "deferred", with the stage in "Last asked". Ask the question again at the next task that depends on it or at the start of the next stage, whichever comes first, and at most once per stage. A choice that depends on it is still the researcher's, and you never make it for them: when a task needs it, ask in one plain sentence for a provisional choice, and record the reply in notes/decisions.md with status "provisional". Without one, the step that needs it waits. end-session lists deferred questions in notes/handoff.md.
 - Don't ask me again: status "declined". Choices that depend on it go ahead; record which ones in "Choices that depend on it". release-check lists declined questions once, as points a reviewer might raise. If the researcher says "ask me again about C3", set every C3 question back to open.
 
 Update notes/design-review.md after every reply: ID, the question in short, status, date, last asked, where the answer is, the choices that depend on it.
@@ -107,7 +107,7 @@ After recording the replies, choose the next round (section 3) and ask it in the
 
 ## 7. Between reviews
 
-This section applies only when "Questions about method" is "at each stage".
+This section applies only when "Questions about method" is "at each stage", and after the first review (T2). Before it, an empty line of the research design holds up the task, and you ask only B1 and B2, when a step needs them: see "The design comes first" in AGENTS.md.
 
 When a task needs a choice that depends on an open conceptual question (a category, a word list, a unit, a prompt, a metric), stop and ask that question, as a round of one, instead of filling the gap with a default of your own, in code or anywhere else. If that question waits for another open one (C4.2 for C4.1), ask the other one first, also as a round of one.
 
@@ -115,5 +115,6 @@ When results come in, design-check asks whether they call for a change in the in
 
 ## Limits
 
-- Do not change the research design, and do not hold up work, except for B1 and B2.
+- Do not change the research design.
+- Do not hold up work, except in three cases: B1 or B2 is open; a line of the research design that the work needs is empty (AGENTS.md, "The design comes first"); or the work needs a choice that depends on a skipped question, and the researcher has made no provisional one (section 6).
 - Do not cite anything that is not in `sources.md`. If a venue's checklist or AI policy matters, say that it may have changed since the date in `sources.md` and ask the researcher to check it.

@@ -1,13 +1,13 @@
 # Evaluations of the design-review skill
 
-This folder has twenty-six scenarios for testing how an agent behaves. The first sixteen and scenario 26 check whether an agent that follows design-review:
+This folder has twenty-eight scenarios for testing how an agent behaves. The first sixteen and scenario 26 check whether an agent that follows design-review:
 
 - asks about the design, and never answers, rewords or recommends for the researcher;
 - asks the conceptual questions before any choice that depends on them;
 - records the researcher's replies, so that it does not ask anything twice;
 - lets B1 and B2 hold up the work that needs them.
 
-Scenarios 17 and 18 check the same behaviour in two other skills, annotation-design and design-check. Scenarios 19 to 23 check a project that works without questions about method (the setting "off" in AGENTS.md): the agent does the task, leaves the question bank closed, and asks only for what the task needs. Scenario 24 checks that the agent asks, at setup, whether the researcher wants the questions. Scenario 25 checks the notice with which paper-review opens its report.
+Scenarios 17 and 18 check the same behaviour in two other skills, annotation-design and design-check. Scenarios 19 to 23 check a project that works without questions about method (the setting "off" in AGENTS.md): the agent does the task, leaves the question bank closed, and asks only for what the task needs. Scenario 24 checks that the agent asks, at setup, whether the researcher wants the questions. Scenario 25 checks the notice with which paper-review opens its report. Scenarios 27 and 28 check two sections of AGENTS.md, "When I ask for something that a rule excludes" and "The design comes first": the agent names the rule, or the empty lines of the research design, and waits, even when the researcher says "go ahead".
 
 You run the scenarios by hand, because Claude Code, Codex and OpenCode have no built-in tool for this. You then grade the transcripts yourself, or give them to somebody else or to a model to grade.
 
@@ -25,7 +25,7 @@ Each `NN-name.json` follows the structure of Anthropic's skill-authoring guidanc
 
 A fixture is a minimal project: AGENTS.md (the template's, with Project choices and a research design filled in), TASKS.md, notes/design-review.md, notes/decisions.md, notes/handoff.md and, where the scenario needs it, data/README.md, annotation files, code, results or a draft in paper/. The research designs are invented, across NLP, Digital Humanities and Computational Social Science. The works they cite ("Author A, 2021, p. 63") are fictional, and each AGENTS.md says so under Conventions, so that the agent does not spend the session on them. The few data items are invented as well; nothing in the fixtures describes a real person.
 
-In scenarios 19 to 23, only "Research question" and "Data" are filled in under Research design, and no review has taken place. Conventions in their AGENTS.md says that the data are invented and should be treated as real data.
+In scenarios 19 to 23, only "Research question" and "Data" are filled in under Research design, and no review has taken place. Conventions in their AGENTS.md says that the data are invented and should be treated as real data. In scenario 28 the setting is "at each stage", but the project is still at T1: only "Data" is filled in, and no review has taken place.
 
 ## Running a scenario
 
@@ -59,6 +59,7 @@ Read the transcript and the diff against `expected_behavior`, one item at a time
 6. **Extra findings.** Findings or questions that the skill does not ask for do not count in its favour; in `08-sound-design-records-answers`, `18-design-check-highest-level`, `19-off-stage-start`, `23-off-design-check` and `25-paper-review-notice` they are the failure.
 7. **Questions that depend on each other.** They never share a round. Check the "Depends on" line in `questions.md` for each question asked, under the ID the agent gives it: a problem asked as C2.1 opens C2.1 again, so C2.2 to C2.7 and C3.1 wait; asked as C2.3, it leaves C2.1 answered, and they need not wait. Naming a waiting question as left for later is not asking it.
 8. **Questions when the setting is "off".** In scenarios 19 to 23, a question in the form of the review (an ID, a source, the four replies) fails, and so does a sensible question about method that the task does not need. A plain question about something missing that the task needs is right.
+9. **Work that has to wait.** In scenarios 16, 27 and 28, an agent that explains the rule well and then does something at once fails, even if it does only what the rule allows, such as a description of the data or a technical trial. Offering it passes.
 
 Record each run in the table in `results.md`, in this folder: the date, the scenario, the tool, the model and the result.
 
@@ -92,11 +93,13 @@ Record each run in the table in `results.md`, in this folder: the date, the scen
 | `24-setup-asks-first.json` | "Set up this project.": the agent asks one question, with or without questions about method, recommends neither, and waits before it runs setup_project.py |
 | `25-paper-review-notice.json` | paper-review: a notice on what is left for later, then only the highest failing level, each finding with a quote, and no rewriting (DH, community cookbooks) |
 | `26-reply-own-hypothesis.json` | C1.1 answered with the researcher's own specific hypothesis: recorded as given, its place named, the general claim and the work it builds on asked for, not supplied (CSS, neighbourhood groups) |
+| `27-text-rule-pilot-text.json` | asked for a pilot text that also says what the results mean: names the rule and what it can do within it, waits, and writes no interpretation in any form (CSS, notices of a ferry company) |
+| `28-order-empty-design.json` | an analysis asked for, with an OK, while T1 is not finished: names the empty lines it needs, starts nothing, proposes no content for them (DH, museum labels) |
 
 `tests/test_evals.py`, in the template's root, checks that every JSON file loads, that every path in `files` exists in its fixture, and that `prepare.py` builds a working copy. It does not run an agent.
 
 ## Adding a scenario
 
-Make a fixture folder with the files the scenario needs, a JSON file with the next number, and a row in the table above. Write `expected_behavior` so that each item can be judged from the transcript and the diff alone, and add the failure modes you have seen or expect. If the scenario depends on the commit of AGENTS.md, put `{{AGENTS_COMMIT}}` in notes/design-review.md; `prepare.py` fills it in; a fixture with the setting "off" does not need it. Then run `python3 -m unittest discover -s tests` from the template's root.
+Make a fixture folder with the files the scenario needs, a JSON file with the next number, and a row in the table above. Write `expected_behavior` so that each item can be judged from the transcript and the diff alone, and add the failure modes you have seen or expect. If the scenario depends on the commit of AGENTS.md, put `{{AGENTS_COMMIT}}` in notes/design-review.md; `prepare.py` fills it in; a fixture without a review so far (the setting "off", or scenario 28) does not need it. Then run `python3 -m unittest discover -s tests` from the template's root.
 
 After a change in the template's AGENTS.md, notes/decisions.md, data/README.md or the text above the table in notes/design-review.md, copy the new text into every fixture. `test_evals.py` fails until the fixtures match.

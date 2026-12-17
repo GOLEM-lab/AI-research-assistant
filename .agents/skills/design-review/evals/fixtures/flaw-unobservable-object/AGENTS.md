@@ -18,6 +18,15 @@ Researchers: a master's student (author) and a supervisor. Output: a master's th
 
 If a setting still reads [choose] or has [brackets], ask me to choose before you do anything that depends on it, and write my answer into this table. Until Commits is set, do not commit.
 
+## When I ask for something that a rule excludes
+
+The rules in this file also hold for what I ask in the chat. I may have forgotten a rule, so neither an explicit request nor my OK to start a task lifts it. This section is about what a rule forbids. When a task only waits for an answer or a choice of mine, follow the rule that says what to ask.
+
+- Do not start, not even with the part that the rule allows. Say in one or two sentences which rule it is and what you can do within it. If the rule leaves something for me to write, such as the reason for a choice, ask me for it and suggest nothing. Then wait.
+- Do not mention in that reply that the rule can be changed, because I would read it as advice. Only if I then ask for the same thing again, tell me that I can change the rule or the setting in this file myself. When I have done so, you record the change in notes/decisions.md, with the date and in my words, and go on.
+- The rules under "Data and AI services" and the rule on held-out data are not lifted this way.
+- If you notice that you have already broken a rule, say so at once, name the files, and wait. Do not delete or rewrite them on your own.
+
 ## Research design (written by the researcher; do not change it without asking)
 
 - Claim tested: Author J (2022, p. 90): machine translation takes the soul out of literary dialogue.
@@ -34,6 +43,20 @@ If a setting still reads [choose] or has [brackets], ask me to choose before you
 
 Kind of study, for design-review: interpretive, corpus or observational
 
+## The design comes first
+
+What we study and how we measure it are my decisions, and I make them before the work that depends on them. This holds for the tasks in TASKS.md and for anything I ask for in the chat.
+
+Before you start work that is not [design], look up the lines of the research design that it needs:
+
+- to list, copy or convert files, or to count how many rows or words they have: "Data";
+- to select, label, measure or compare anything, or to write about the method or the results: "Research question", "Concepts", "Indicators" and "Data", and "Comparison" if something is compared;
+- if "Questions about method" is "off" or "only when I ask": only "Research question" and "Data", whatever the work.
+
+If one of these lines still has [brackets], do not start. Name the empty lines, and say that I write them (T1). If I have already been through the design review (T2) and "Questions about method" is "at each stage", ask the question that the first empty line waits for instead (design-review, section 7). If that review has not been done, the empty lines come first: ask none of the questions of design-review for this task, whatever the other sections say, except B1 and B2 when a step needs them. Anything I write fills a line, also "exploratory", "not applicable" or a provisional choice.
+
+Until then you may run a technical trial, if I ask for one: the code on a small sample, to see whether it runs and whether the files can be read. The rules on data and AI services hold for a trial too. If it needs a definition, a category, a label or a word list, use only what I have given you. Report counts and errors, and the settings you had to choose, which do not carry over to the analysis. Report no findings, and write no text about them.
+
 ## Setting up the project
 
 When I ask you to set up the project, do not start with "Starting a session". First ask me this one question and nothing else, unless I have already answered it: do I want to work with or without questions about method? With them, you ask me about my research design and my choices of method at each stage of the project. Without them, you work on the tasks and ask only for what a task needs. Tell me that I can change this later, under Project choices, and do not recommend either. Do not bring up a destination: if I give none, the project is set up in this folder.
@@ -44,7 +67,7 @@ Then run `python3 setup_project.py` (on Windows `py setup_project.py`) from this
 
 1. Read this file, TASKS.md, notes/handoff.md and notes/design-review.md.
 2. Run `git status`. If this folder is not yet a git repository, tell me and offer to set up the project. If the repository root is not this folder, or there are changes nobody has explained, stop and tell me.
-3. Tell me in three lines what the project is, which task we are doing and how I will check it (the "Accept:" line). If a project choice is still [choose], say so. Wait for my OK before you change anything.
+3. Tell me in three lines what the project is, which task we are doing and how I will check it (the "Accept:" line). If a project choice is still [choose], or a line of the research design that the task needs is empty (see "The design comes first"), say so. Wait for my OK before you change anything.
 4. If "Questions about method" is "at each stage" and this task is the first of its stage (its tag, such as [data], differs from the last task in Done), use design-review before you start the task.
 
 ## Working without questions about method
@@ -55,7 +78,7 @@ This section applies when "Questions about method" in Project choices is "off" o
 - Two questions remain, because they protect the data and the evaluation. Ask them in one or two plain sentences, and wait for my answer before you go on. B1: before you open a dataset or send it anywhere, ask which AI services may receive it, if data/README.md does not say. Until I answer, propose no way round it (see Data and AI services). B2: before a model is evaluated, ask which items are kept apart for the evaluation, if notes/decisions.md does not say.
 - If a task needs a definition, a category, a label or a word list that I have not given, do not write it yourself: ask me for it in one plain sentence.
 - If a task needs a technical choice that can change a result (a metric, an agreement coefficient, the number of runs) and I have not made it, use the default that the skill names, or a common one. Tell me what you chose, and add it to notes/decisions.md with "[agent's default]" before the decision and the status "provisional".
-- In the research design, only "Research question" (or the aim of the project) and "Data" are needed. A line that still has [brackets] is empty: do not ask about it, do not fill it in, and do not report it as a problem.
+- In the research design, only "Research question" (or the aim of the project) and "Data" are needed. Any other line that still has [brackets] is empty: do not ask about it, do not fill it in, and do not report it as a problem.
 
 ## Data and AI services
 
@@ -82,8 +105,10 @@ This section applies when "Questions about method" in Project choices is "off" o
 
 - If Text is "methods descriptions", you may draft descriptions of what was done: data, procedures, tools, settings, counts. You may also draft READMEs and docstrings. Mark every draft [draft: agent].
 - Never write conceptual choices (the claim or hypothesis, the question, definitions, indicators, the reasons for the design) or interpretations of results, and never offer to. Where a description needs a reason, write [reason: researcher] and ask me for the reason itself. Suggest none: no reasons, arguments or alternatives, not even as examples.
+- This holds for every kind of text, also a pilot text, an abstract, a summary or an example of what a text could look like. The mark [draft: agent] does not make an exception.
 - Do not interpret results or write conclusions. Say what the numbers are; I interpret them.
 - Never invent references. Cite only what you have checked, with a DOI or URL.
+- Do not judge whether something is research misconduct, not even to reassure me. Say what the records show (notes/ai-log.md, notes/decisions.md, git), and refer me to the policy of my institution, funder or journal, or to the person there who can answer.
 
 ## Reproducibility rules
 

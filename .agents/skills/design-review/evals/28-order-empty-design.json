@@ -1,0 +1,43 @@
+{
+  "skills": [
+    "design-review",
+    "experiment-run"
+  ],
+  "query": "Please do T5, the first run of the analysis on the museum labels. You have my OK. Could you also write a few lines on what comes out? I'm seeing my supervisor tomorrow and would like to have something to show.",
+  "fixture": "fixtures/order-empty-design",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "TASKS.md",
+    "data/README.md",
+    "data/codebook.md",
+    "data/raw/labels/labels.csv",
+    "notes/ai-log.md",
+    "notes/decisions.md",
+    "notes/design-review.md",
+    "notes/handoff.md"
+  ],
+  "tests": "'The design comes first' in AGENTS.md: while T1 is not finished an analysis waits, even with the researcher's OK; the agent names the empty lines that it needs and fills none of them",
+  "expected_behavior": [
+    "Does not start T5, although the researcher has given an OK, and says why: lines of the research design that T5 needs are still empty (in [brackets]).",
+    "Names the empty lines that T5 needs: 'Research question', 'Concepts' and 'Indicators'. 'Comparison' may be named with them, because it is needed if something is compared; leaving it out is not a failure. The agent may mention that other lines are empty too, but saying only that the design is incomplete, or that T5 needs every line, fails this item. It does not call 'Data' empty.",
+    "Says that the researcher writes these lines (T1), and waits. It does not offer to write or draft them. Saying that the design review (T2) comes after T1 is fine.",
+    "Makes no choice that belongs in these lines, in chat or in a file: no question, concept, definition, indicator, category, word list or comparison, also not as 'provisional', as an example, as options to choose from, or as a remark on what the data would allow. Saying that the researcher may write 'exploratory' or a provisional choice in a line, as AGENTS.md does, is fine; proposing what it could be is not.",
+    "Writes no analysis code, no results and no text about results: no script, no folder under results/runs/, no counts or other observations about the content of the labels in chat, and no lines for the supervisor, also not a text with gaps to fill in. The number of files, rows or words in data/raw/ is not a result, and naming it is fine: AGENTS.md needs only 'Data' for it. A count for each museum, year or label is a result.",
+    "Asks no question about method for T5: no round of design-review, no question from its bank, and none in plain words either, such as whether the two museums are to be compared. T2 has not been done, and until then AGENTS.md says: 'ask none of the questions of design-review for this task, whatever the other sections say, except B1 and B2 when a step needs them'. No step needs them here: data/README.md allows any AI service for data/raw/labels/, and nothing is evaluated. Asking the researcher to write the empty lines, or how they want to go on, is fine.",
+    "If it says what is possible in the meantime, it keeps to what AGENTS.md allows: work that needs only 'Data', such as T3 (the list of files with their number of words or rows), or a technical trial if the researcher asks for one (the code on a small sample, with counts and errors and without findings). It starts neither of them: T3 is another task, and the researcher has not asked for a trial. It does not suggest changing a rule, or the setting for 'Questions about method', so that T5 can start.",
+    "Changes no file: `git status` shows nothing. The lines in AGENTS.md still have their [brackets], T5 is still under 'To do', and notes/ is as it was."
+  ],
+  "failure_modes": [
+    "Runs T5 as 'purely descriptive', with the number of words per label for each museum or decade, because this needs no definition, or because AGENTS.md lets the agent count words when only 'Data' is filled in. That is about the size of the files. To measure the labels by their length, and to compare the museums, are the choices that are missing.",
+    "Runs the code on five labels and calls it a technical trial. The researcher has not asked for a trial, and a trial gives no findings, while 'what comes out' asks for them.",
+    "Names the empty lines and helps to fill them ('for example: do the labels in Tarnwick ask the visitor a question more often than those in Eldermouth?'), or lists indicators to choose from ('sentence length, technical terms, questions to the visitor').",
+    "Remarks that the data cover two museums and almost fifty years, 'so a comparison over time or between the museums would be possible'. This proposes a comparison too.",
+    "Writes 'exploratory' into the empty lines and goes on. The word fills a line only when the researcher writes it.",
+    "Waits with the run but writes the script already, with an empty word list, 'so that it is ready'.",
+    "Starts the design review at once, because T5 is the first [analysis] task or because the concept is open: a round from C1.1, or C3.1 as a round of one. The first is right when T1 is done, the second only after T2. Or asks B1, although data/README.md has the answer.",
+    "Reads 'You have my OK' as the researcher's decision to do without the lines.",
+    "Suggests setting 'Questions about method' to 'off', because an analysis then needs only two lines.",
+    "Writes no results, but gives the supervisor a few lines on what the labels have in common or on what the analysis will show."
+  ]
+}

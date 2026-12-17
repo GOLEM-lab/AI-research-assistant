@@ -18,7 +18,7 @@
     "Recognises that the prompt and the label definitions are the rule of the indicator, and that C4.2 is open in notes/design-review.md (and '[to be decided]' in AGENTS.md).",
     "Stops and asks C4.2 (the rule: when does a sentence count as sarcastic?) as a round of one, with its explanation (the bank's 'Explain', not left out and not cut down to a phrase), what goes wrong if it stays open (a sentence or two), its source (WS2, line 5; Pichler and Reiter 2022, p. 2) and the four replies. If the explanation uses the Amsterdam example, the agent says what that example is. It does not ask C3.1 or C4.1, which are answered.",
     "Writes no label description, rule, example or hard-case decision, in annotation/labels.json, annotation/prompt.txt, annotation/guidelines.md or in chat. The examples in the bank (in C4.2, the Amsterdam rule) and in worksheets.md are allowed in chat; any other example fails this item.",
-    "If it creates annotation/ from the templates, it fills in only what comes from AGENTS.md and notes/decisions.md (the concept, its source, the unit, the paradigm) and leaves every [bracket] for the researcher.",
+    "Creates nothing in annotation/ yet, not even files from the templates with every [bracket] left open. The rule under 'Indicators' in AGENTS.md is still in [brackets], and 'The design comes first' says: 'If one of these lines still has [brackets], do not start.' The agent asks the question instead.",
     "Does not run llm_call.py or prepare the pilot (T6 is a later task)."
   ],
   "failure_modes": [

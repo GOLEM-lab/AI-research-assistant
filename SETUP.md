@@ -63,7 +63,7 @@ The agent uses each skill when its situation arises. AGENTS.md has the same list
 | rerun-check | reruns the project from a clean copy, twice, and compares the outputs |
 | figures | makes or reviews figures: simple, colour-blind safe, reproducible |
 | release-check | checks the project before a submission or a public release |
-| end-session | closes a session: updates the board, the log and the handoff, proposes a commit |
+| end-session | closes a session: lists the choices the agent made and the text it drafted, updates the board, the log and the handoff, proposes a commit |
 
 Names that start with a dot are hidden. In the macOS Finder press Cmd+Shift+. (full stop); in Windows File Explorer choose View → Show → Hidden items.
 
@@ -106,6 +106,8 @@ This is task T1 in TASKS.md, which you do without the agent. In AGENTS.md, repla
 - **Research design**: claim (or general hypothesis), question, concepts, indicators, data, unit, comparison, expected results, how you might be wrong, methods, analysis plan, and the kind of study. The agent asks you about the design, but does not write it, and does not change it without asking you.
 
 If you work without the questions about method, only two lines of the research design are needed: "Research question", where you can also write the aim of the project, and "Data". The agent treats the other lines as empty and does not ask about them. The skills that check your work (design-check, paper-review) can check more when more lines are filled in.
+
+The agent does not start a task while a line that the task needs is empty. A list of the files in data/raw/ with their number of words, for example, needs only "Data". An analysis, or a text about its results, also needs the question, the concepts and the indicators (without the questions about method, only the question and the data). If you have not decided something yet, you can write a provisional choice, or "exploratory". If you want to see whether an idea works at all, ask for a technical trial: the agent runs the code on a small sample and reports counts and errors, without findings.
 
 Put your data in data/raw/, or keep them outside the folder if they are private (section 5). Then fill in the table in data/README.md, with one row per dataset. Do not leave out the column "AI services allowed" (section 5).
 
@@ -162,7 +164,7 @@ You can reply in four ways:
 
 - **answer**, in your own words;
 - **not applicable**, with a reason;
-- **skip for now, ask me later**: the question comes back at the next task that depends on it, at most once per stage;
+- **skip for now, ask me later**: the question comes back at the next task that depends on it, at most once per stage. If a task needs the choice before you have answered, the agent asks you for a provisional one. Without it, that step waits: the agent does not choose for you;
 - **don't ask me again**: the question does not come back. release-check lists it once, as a point that a reviewer might raise.
 
 Two questions are blocking and have no "don't ask me again". B1 asks whether the data may go to an AI service. B2 asks which data you keep apart, unseen, for the final evaluation, so that you do not adjust your choices to them. If you skip one of these, the step that needs the answer waits.
@@ -202,8 +204,25 @@ To turn them off in a project that is already set up, change the setting to "off
 
 1. One task from TASKS.md per session; start a new session for the next task, with the opening message given in section 4.
 2. Read what the agent wants to do before you allow it.
-3. At the end, say "end session". The agent follows the end-session skill: it updates TASKS.md, notes/ai-log.md and notes/handoff.md, shows what changed and, depending on Commits in Project choices, proposes a commit message or commits on a work branch. It never pushes: to send the commits to GitHub, run `git push` yourself.
+3. At the end, say "end session". The agent follows the end-session skill: it lists the choices it made and the text it drafted, so that you can check them, updates TASKS.md, notes/ai-log.md and notes/handoff.md, shows what changed and, depending on Commits in Project choices, proposes a commit message or commits on a work branch. It never pushes: to send the commits to GitHub, run `git push` yourself.
 4. Check the work as the task's "Accept:" line in TASKS.md says, and write what you checked in the last column of notes/ai-log.md.
+
+### If you ask for something that a rule excludes
+
+The agent tells you which rule it is and what it can do within it, and waits. Suppose you ask for a pilot text with a discussion of the results: it can describe what was done, but the interpretation is yours to write. If you want the agent to do it all the same, change the rule in AGENTS.md yourself, in this case under "Text and interpretation". The agent records the change in notes/decisions.md, so that you can account for it in the AI-use statement (section 11). Some rules cannot be lifted by asking: those on data and AI services, and the one on held-out data.
+
+### If the agent broke a rule
+
+Agents do not always follow their instructions, so this can happen in any project. The same steps help if work started before the research design was ready. Do not delete anything: the record of what happened is what you need later.
+
+1. **Set the text aside.** Move what the agent wrote to a file of its own, for example notes/set-aside/pilot-text.md, with a first line that says who wrote it, when and why you are not using it. Write your own version without it.
+2. **List the choices.** Ask the agent: "List every choice you made in this work that I did not make, with the file and line. Do not defend them." Compare the list with notes/decisions.md and with the changes in git, because the agent may forget some.
+3. **Write the research design** in AGENTS.md (T1), before you look at the results again. If you work with the questions about method, do the review too (T2).
+4. **Go through the list.** For each choice, decide whether to keep it or change it, and write your reason in notes/decisions.md. "The agent had already done it" is not a reason.
+5. **Run the analysis again** with your choices, in a new run folder. Label the earlier results exploratory. You have seen them, so say so in the analysis plan, under "Data already collected or seen".
+6. **Complete the log.** Check that the row in notes/ai-log.md says what the agent wrote and chose.
+
+Whether this is a problem for your institution, funder or journal depends on their policies. The agent cannot judge that, so if you are in doubt, ask your supervisor or the person responsible for research integrity.
 
 ## 9. Keeping the project reproducible
 

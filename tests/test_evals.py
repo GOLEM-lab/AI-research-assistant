@@ -19,6 +19,7 @@ release_check = helpers.load_module("release_check_patterns", helpers.RELEASE_CH
 setup_project = helpers.load_module("setup_project_texts", helpers.SETUP)
 SPECS = sorted(EVALS.glob("[0-9][0-9]-*.json"))
 TEMPLATE = "template"  # the "fixture" of a scenario that starts from the template itself
+BEFORE_REVIEW = "order-empty-design"  # the fixture "at each stage" whose design is not written yet
 PLACEHOLDER = "{{AGENTS_COMMIT}}"
 SETTING = re.compile(r"(?m)^\| Questions about method \| ([^|]+?) \|")
 # The lines of AGENTS.md that a researcher fills in, each as one line.
@@ -100,13 +101,17 @@ class EvalFilesTest(unittest.TestCase):
                 design = dict(re.findall(r"(?m)^(?:- )?([^:\n]+): (.+)$", section))
                 empty = {name for name, text in design.items() if text.startswith("[")}
                 review = (fixture / "notes" / "design-review.md").read_text(encoding="utf-8")
-                if SETTING.search(agents).group(1) == "at each stage":
+                setting = SETTING.search(agents).group(1)
+                if setting == "at each stage" and fixture.name != BEFORE_REVIEW:
                     # The design has been reviewed: the review knows the kind of study and the commit.
                     self.assertFalse(empty & {"Research question", "Data", "Kind of study, for design-review"})
                     self.assertIn(PLACEHOLDER, review)
                 else:
                     # Only two lines are needed; the others are still the template's. No review has run.
-                    self.assertEqual(set(design) - empty, {"Research question", "Data"})
+                    # In scenario 28 not even the question is written: T1 is not finished.
+                    unfinished = fixture.name == BEFORE_REVIEW
+                    self.assertEqual(setting == "at each stage", unfinished)
+                    self.assertEqual(set(design) - empty, {"Data"} if unfinished else {"Research question", "Data"})
                     self.assertNotIn(PLACEHOLDER, review)
                     self.assertTrue(review.rstrip().endswith("|---|"), "a question is recorded")
 
@@ -174,6 +179,22 @@ class EvalFilesTest(unittest.TestCase):
         self.assertEqual(draft.count("home freezer made home cooks across Europe lose the skills of their parents"), 2)
         self.assertIn("assumed knowledge", draft)
         self.assertNotIn("Author Q", draft)  # the source of the definition
+
+    def test_the_table_in_the_pilot_text_fixture(self):
+        # The figures that scenario 27 quotes: the table agrees with the notices, and the later
+        # period has more notices about cancellations.
+        fixture = EVALS / "fixtures" / "text-rule-pilot-text"
+        with (fixture / "data/raw/notices/notices.csv").open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        with (fixture / "results/tables/apologies_by_period.csv").open(encoding="utf-8", newline="") as f:
+            table = [tuple(row.values()) for row in csv.DictReader(f)]
+        self.assertEqual(table, [("2015-2016", "20", "5", "0.25"), ("2017-2018", "20", "12", "0.6")])
+        apology = helpers.load_module("apologies_fixture", fixture / "code" / "01_apologies.py").APOLOGY
+        early = [row for row in rows if row["date"] < "2017"]
+        late = [row for row in rows if row["date"] >= "2017"]
+        for period, hits, cancelled in ((early, 5, 8), (late, 12, 12)):
+            self.assertEqual((len(period), sum(bool(apology.search(row["text"])) for row in period),
+                              sum(row["kind"] == "cancellation" for row in period)), (20, hits, cancelled))
 
     def test_the_levels_in_the_notices(self):
         # A skill that stops at the highest failing level and its scenarios name the five levels in
